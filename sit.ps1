@@ -4,7 +4,7 @@
 ============================================================
 sit.ps1 (ALL-PY-SRC-REPOS)
 ============================================================
-Updated: 2026-09-25
+Updated: 2026-12-04
 
 This is a PowerShell script for managing
 the development environment of the project.
