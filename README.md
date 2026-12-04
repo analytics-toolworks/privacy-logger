@@ -1,4 +1,4 @@
-# Data Analytics Fundamentals: Toolkit
+# Privacy Logger
 
 [![PyPI version](https://img.shields.io/pypi/v/privacy-logger)](https://pypi.org/project/privacy-logger/)
 [![Latest Release](https://img.shields.io/github/v/release/analytics-toolworks/privacy-logger)](https://github.com/analytics-toolworks/privacy-logger/releases)
@@ -9,23 +9,35 @@
 [![Check Links](https://github.com/analytics-toolworks/privacy-logger/actions/workflows/links.yml/badge.svg)](https://github.com/analytics-toolworks/privacy-logger/actions/workflows/links.yml)
 [![Dependabot](https://img.shields.io/badge/Dependabot-enabled-brightgreen.svg)](https://github.com/analytics-toolworks/privacy-logger/security)
 
-> Privacy-safe diagnostics, paths, and logging helpers for analytics projects.
+> Privacy-aware logging, path reporting, and environment diagnostics for Python projects.
 
-## What This Provides
+## Provides
 
 - `get_logger()` for consistent console and file logging
 - `log_header()` for a standardized run header
 - `log_path()` for privacy-safe path logging
 - environment helpers: `detect_shell()`, `detect_os()`, `detect_python()`
 
-This toolkit is designed for reuse.
-It works the same locally and in GitHub Actions.
+Privacy Logger uses only the Python standard library
+and has no external runtime dependencies.
 
-## Install (Choose One)
+It supports Windows, macOS, and Linux,
+including local development and automated CI/CD workflows.
+
+Its diagnostic helpers reduce the unintended disclosure
+of machine-specific information.
+Arbitrary log messages are not automatically sanitized.
+
+## Installation
+
+With uv:
 
 ```shell
 uv add privacy-logger
+uv sync
 ```
+
+Or with pip:
 
 ```shell
 pip install privacy-logger
@@ -57,77 +69,25 @@ if __name__ == "__main__":
     main()
 ```
 
-## Developer Setup
-
-Install tools:
-
-- git
-- uv
-- VS Code
-
-One-time setup:
-
-```shell
-# reset uv cache only after suspected cache corruption or strange dependency errors
-# uv cache clean
-
-uv self update
-uv python pin 3.14
-uv sync --upgrade
-
-uvx pre-commit install
-
-git add -A
-uvx pre-commit run --all-files
-```
-
-Before starting work:
-
-```shell
-git pull
-```
-
-After working, run checks:
-
-```shell
-uv run ruff format .
-uv run ruff check . --fix
-uv run python -m pytest --cov=src --cov-report=term-missing
-
-uv run deptry .
-uv run bandit -c pyproject.toml -r src
-uvx validate-pyproject[all] pyproject.toml
-```
-
-Build and serve docs:
-
-```shell
-uv run python -m zensical build
-uv run python -m zensical serve
-```
-
-Hit **CTRL+c** in the VS Code terminal to quit serving.
-
-Save progress frequently (some tools may make changes; you may need to **re-run git `add` and `commit`** to ensure everything gets committed before pushing):
-
-```shell
-git add -A
-git commit -m "update"
-git push -u origin main
-```
+---
 
 ## Annotations
 
-[ANNOTATIONS.md](./ANNOTATIONS.md)
+[.annotations/annotations.md](https://github.com/analytics-toolworks/privacy-logger/blob/main/.annotations/annotations.md)
 
 ## Citation
 
-[CITATION.cff](./CITATION.cff)
+[CITATION.cff](https://github.com/analytics-toolworks/privacy-logger/blob/main/CITATION.cff)
+
+## Documentation
+
+[Documentation](https://analytics-toolworks.github.io/privacy-logger)
 
 ## License
 
-[MIT](./LICENSE)
+[MIT](https://github.com/analytics-toolworks/privacy-logger/blob/main/LICENSE)
 
-## SE Manifest
+## Releases
 
-[SE_MANIFEST.md](./SE_MANIFEST.toml)
+- [GitHub Releases](https://github.com) (includes `.whl`, `.tar.gz`, `sbom.spdx.json`, and `sbom.cdx.json`)
+- [PyPI](https://pypi.org)

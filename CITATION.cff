@@ -12,7 +12,7 @@ type: software
 
 title: "Privacy Logger"
 version: "1.0.0"
-date-released: "2026-03-06"
+date-released: "2026-12-04"
 
 authors:
   - family-names: Case
@@ -25,19 +25,21 @@ url: "https://github.com/analytics-toolworks/privacy-logger"
 license: MIT
 
 abstract: >
-  Privacy Logger is a lightweight Python package
-  providing privacy-safe diagnostics, path utilities, and standardized
-  logging helpers for analytics projects.
-  It is designed to support graduate courses in data analytics and related fields
-  while modeling professional Python practices
-  in code quality, packaging, publication, and documentation.
+  Privacy Logger is a lightweight, zero-dependency Python package
+  providing privacy-aware logging, path utilities, and environment
+  diagnostics for professional Python projects.
+  It supports consistent, inspectable diagnostics across local
+  development environments and automated workflows while reducing
+  the unintended disclosure of machine-specific information.
 
 keywords:
   - privacy
   - logging
-  - python
-  - analytics
-  - professional-python
-  - open-source
+  - diagnostics
+  - path-sanitization
+  - environment-detection
   - software-quality
   - security
+  - standard-library
+  - python
+  - open-source

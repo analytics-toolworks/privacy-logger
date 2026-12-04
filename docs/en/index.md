@@ -26,8 +26,8 @@ Or with pip:
 pip install privacy-logger
 ```
 
-## Documentation
+## See Also
 
-- API Reference
-- Examples
-- Troubleshooting
+- [API Reference](api.md)
+- [Examples](examples.md)
+- [Troubleshooting](troubleshooting.md)

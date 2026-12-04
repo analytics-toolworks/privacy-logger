@@ -53,3 +53,7 @@ OBS:
 
 - All functions run locally.
 - No network calls, telemetry, or persistent identifiers are used.
+
+---
+
+[◄ Back to Home](index.md)
