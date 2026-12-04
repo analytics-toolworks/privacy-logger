@@ -89,7 +89,6 @@ if __name__ == "__main__":
 
 [MIT](https://github.com/analytics-toolworks/privacy-logger/blob/main/LICENSE)
 
-## Releases
-
-- [GitHub Releases](https://github.com) (includes `.whl`, `.tar.gz`, `sbom.spdx.json`, and `sbom.cdx.json`)
-- [PyPI](https://pypi.org)
+- [GitHub Releases](https://github.com/analytics-toolworks/privacy-logger/releases)
+   (includes `.whl`, `.tar.gz`, `sbom.spdx.json`, and `sbom.cdx.json`)
+- [PyPI](https://pypi.org/project/privacy-logger/)
