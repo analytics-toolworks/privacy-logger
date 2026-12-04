@@ -7,10 +7,14 @@ import pytest
 from privacy_logger.paths import find_project_root, safe_relpath_str
 
 
-def test_find_project_root_finds_pyproject(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+def test_find_project_root_finds_pyproject(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
     """REQ.TEST.PATHS: find_project_root returns nearest ancestor with pyproject.toml."""
     root: Path = tmp_path
-    (root / "pyproject.toml").write_text('[project]\nname="x"\nversion="0.0.0"\n', encoding="utf-8")
+    (root / "pyproject.toml").write_text(
+        '[project]\nname="x"\nversion="0.0.0"\n', encoding="utf-8"
+    )
 
     nested: Path = root / "a" / "b" / "c"
     nested.mkdir(parents=True)

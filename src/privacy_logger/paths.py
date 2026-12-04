@@ -64,7 +64,7 @@ def safe_relpath_str(path: Path, root: Path) -> str:
     """
     try:
         return str(path.resolve().relative_to(root.resolve()))
-    except (ValueError, OSError):
+    except ValueError, OSError:
         return path.name
 
 

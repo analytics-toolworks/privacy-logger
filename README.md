@@ -55,6 +55,7 @@ LOG: logging.Logger = get_logger("P01", level="DEBUG")
 ROOT_PATH: Path = Path.cwd()
 DATA_PATH: Path = ROOT_PATH / "data"
 
+
 def main() -> None:
     """Start the main logic."""
     log_header(LOG, "P01 Pipeline")
@@ -64,6 +65,7 @@ def main() -> None:
     log_path(LOG, "DATA_PATH", DATA_PATH)
     LOG.info("Working....")
     LOG.info("END main()")
+
 
 if __name__ == "__main__":
     main()

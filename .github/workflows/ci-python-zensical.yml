@@ -1,7 +1,7 @@
 # ============================================================
 # .github/workflows/ci-python-zensical.yml (ALL-PY-SRC-REPOS)
 # ============================================================
-# Updated: 2026-11-24
+# Updated: 2026-12-04
 #
 # WHAT: A GitHub Actions workflow that automatically checks project quality.
 #       GitHub Actions is GitHub's built-in project automation service.
@@ -100,7 +100,7 @@ jobs:
         # WHY: Version output makes CI logs easier to debug when tools change.
 
       - name: A6) Run repository hooks on all files (prek)
-        run: uvx prek run --all-files
+        run: uvx prek run --all-files --show-diff-on-failure
         # WHY: Run the same repository hygiene checks used locally.
         # OBS: uvx runs prek independently of the project environment.
         # OBS: prek reads the repository's prek.toml configuration.

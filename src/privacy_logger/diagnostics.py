@@ -18,7 +18,7 @@ from pathlib import Path
 import platform
 
 # REQ: List the public functions provided by this module.
-__all__ = ["detect_shell", "detect_os", "detect_python"]
+__all__ = ["detect_os", "detect_python", "detect_shell"]
 
 
 def detect_shell() -> str:

@@ -13,7 +13,9 @@ def test_get_logger_creates_log_file_in_project_root(
 ) -> None:
     """REQ.TEST.LOGGER: get_logger writes log file at detected project root."""
     root: Path = tmp_path
-    (root / "pyproject.toml").write_text('[project]\nname="x"\nversion="0.0.0"\n', encoding="utf-8")
+    (root / "pyproject.toml").write_text(
+        '[project]\nname="x"\nversion="0.0.0"\n', encoding="utf-8"
+    )
 
     # Work from a nested directory to ensure root detection works via cwd
     nested: Path = root / "work" / "here"
@@ -42,7 +44,9 @@ def test_get_logger_does_not_add_duplicate_handlers(
 ) -> None:
     """REQ.TEST.LOGGER: repeated get_logger calls do not duplicate handlers."""
     root: Path = tmp_path
-    (root / "pyproject.toml").write_text('[project]\nname="x"\nversion="0.0.0"\n', encoding="utf-8")
+    (root / "pyproject.toml").write_text(
+        '[project]\nname="x"\nversion="0.0.0"\n', encoding="utf-8"
+    )
     nested: Path = root / "n"
     nested.mkdir()
     monkeypatch.chdir(nested)
@@ -64,7 +68,9 @@ def test_log_header_is_privacy_safe_relative_cwd(
 ) -> None:
     """REQ.TEST.SANITIZE: header logs cwd as repo-relative when inside repo."""
     root: Path = tmp_path
-    (root / "pyproject.toml").write_text('[project]\nname="x"\nversion="0.0.0"\n', encoding="utf-8")
+    (root / "pyproject.toml").write_text(
+        '[project]\nname="x"\nversion="0.0.0"\n', encoding="utf-8"
+    )
 
     nested: Path = root / "a" / "b"
     nested.mkdir(parents=True)
