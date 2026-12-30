@@ -1,11 +1,12 @@
 # FILE: tests/test_logger.py
 
 
+import logging
 from pathlib import Path
 
 import pytest
 
-from privacy_logger.logger import get_logger, log_header
+from privacy_logger.logger import get_logger, log_header, log_path
 
 
 def test_get_logger_creates_log_file_in_project_root(
@@ -86,3 +87,34 @@ def test_log_header_is_privacy_safe_relative_cwd(
     # We should see a repo-relative cwd like "a/b" (platform separators vary)
     assert "cwd=" in text
     assert "cwd=a" in text or "cwd=a\\" in text or "cwd=a/" in text
+
+
+def test_unknown_level_warns_and_uses_info(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.chdir(tmp_path)
+    logger = get_logger("logger-level", level="LOUD", log_file_name="level.log")
+
+    assert logger.level == logging.INFO
+    text: str = (tmp_path / "level.log").read_text(encoding="utf-8")
+    assert "Unknown log level 'LOUD'; using INFO." in text
+
+
+def test_home_directory_never_reveals_the_username(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """REQ.TEST.SANITIZE: the home directory name is usually the username."""
+    home: Path = tmp_path / "secret-user"
+    home.mkdir()
+    monkeypatch.setattr(Path, "home", lambda: home)
+    monkeypatch.chdir(home)
+
+    logger = get_logger("logger-home", log_file_name="home.log")
+    log_header(logger, "logger-home")
+    log_path(logger, "HOME", home)
+    log_path(logger, "TEXT", str(home))
+
+    text: str = (home / "home.log").read_text(encoding="utf-8")
+    assert "secret-user" not in text
+    assert "HOME = ~" in text
+    assert "TEXT = ~" in text

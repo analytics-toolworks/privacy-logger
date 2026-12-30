@@ -31,3 +31,8 @@ pip install privacy-logger
 - [API Reference](api.md)
 - [Examples](examples.md)
 - [Troubleshooting](troubleshooting.md)
+- [Source Repository](https://github.com/analytics-toolworks/privacy-logger)
+- [PyPI Package](https://pypi.org/project/privacy-logger/)
+- [Contributing](https://github.com/analytics-toolworks/privacy-logger/blob/main/CONTRIBUTING.md)
+- [Changelog](https://github.com/analytics-toolworks/privacy-logger/blob/main/CHANGELOG.md)
+- [Analytics Toolworks](https://github.com/analytics-toolworks)

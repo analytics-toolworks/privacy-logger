@@ -1,5 +1,8 @@
 # Changelog
 
+<!-- markdownlint-disable MD013 (long line) -->
+<!-- markdownlint-disable MD024 (repeated sections) -->
+
 All notable changes to this project will be documented in this file.
 
 The format is based on **[Keep a Changelog](https://keepachangelog.com/en/1.1.0/)**
@@ -9,9 +12,25 @@ and this project adheres to **[Semantic Versioning](https://semver.org/spec/v2.0
 
 ## [Unreleased]
 
+---
+
+## [1.1.0] - 2026-12-30
+
+### Changed
+
+- Added CONTRIBUTING.md and linked it from README.md.
+- Corrected README.md and the documentation home page.
+- Added a Dependencies section to README.md.
+- Corrected the package keywords.
+- Updated shared files with pup-up.
+- Updated pyproject.toml to the standard order and comments.
+
 ### Fixed
 
 - Fixed README.md Releases links.
+- Log the home directory as `~`, because its name is usually the username.
+- `log_path()` accepts text as well as `Path` objects.
+- Warn when a log level is not recognized, instead of silently using INFO.
 
 ---
 
@@ -44,104 +63,149 @@ and this project adheres to **[Semantic Versioning](https://semver.org/spec/v2.0
   The publishing action generates and uploads a PEP 740 attestation for each
   distribution file by default.
 
-## Release Procedure (Required)
+## Release Procedure
 
-Follow these steps exactly when creating a new release.
+Follow these steps when creating a new release.
 
-### Task 1. Update release metadata (manual edits)
+### Task 1. Update release metadata
 
 1. Update `CITATION.cff`: change `version` and `date-released`
 2. Update `CHANGELOG.md`: move from unreleased, add entry, update links
 3. Update `pyproject.toml`: update `[tool.hatch.version] fallback-version`
 
-### Task 2. Validate
+### Task 2. Set Up & Validate
 
-Recommended. Cleanup, update, validate,
-lint Markdown (requires additional tooling),
-update deps and check with zizmor.
+Recommended on Windows. Keep tools updated and check Markdown (requires extra tooling).
 
 ```shell
-uvx pup-clean@latest
-uvx pup-clean@latest --delete
-
+git update-git-for-windows
 uv self update
 
-uvx cffconvert --validate
+$env:GITHUB_TOKEN = gh auth token
+uvx pup-clean@latest
+uvx pup-clean@latest --delete
 npx markdownlint-cli2 --fix
 
-uvx gha-tools@latest autoupdate --pin=all --write .github/workflows
-uvx zizmor@latest .github/ --fix
-# 1 informational or suppressed are still okay
+# check complexity; no output is good C or below is good
+uvx radon cc src -s -a -n C
+uvx radon cc src -s -a
+uvx radon mi src -s
 ```
 
-Required. First if using PowerShell, or individual commands.
-
-```pwsh
-./sit.ps1
-```
-
-Alternatively:
+Required. Update GitHub Actions and
+pin all action references to specific vx.y.z SHAs.
+Then audit the resulting GitHub configuration
+for security findings.
+Informational/ignored and some suppressed are fine.
 
 ```shell
-uv python install
-uv lock --upgrade
-uv sync
-uv audit
-
-# set up git hooks
-uvx prek install --force
-uvx prek update
-
-# run git hooks
-git add -A
-uvx prek run --all-files
-
-# repeat if changes were made
-git add -A
-uvx prek run --all-files
-
-# run common chores
-uv run ruff format .
-uv run ruff check . --fix
-uv run ty check
-uv run python -m pytest
-uv run python -m zensical build
+$env:GITHUB_TOKEN = gh auth token
+uvx pup-up@latest --write
+uvx gha-tools@latest autoupdate --pin=all -s specific --write .github/workflows
+uvx zizmor@latest .github/
 ```
 
-Final prep.
+Always last. Get situated for release.
+If Mac/linux, use `bash sit.sh`.
+
+```shell
+./sit.ps1
+uvx cffconvert --validate
+uvx --with packaging validate-pyproject pyproject.toml
+uvx pup-check@latest
+```
+
+Recommended. Check docs. CTRL+c to quit.
+
+```shell
+uv run python -m zensical serve
+```
+
+Required. Verify build.
 
 ```shell
 uv run python -c "import shutil; from pathlib import Path; shutil.rmtree(Path('dist'), ignore_errors=True)"
 
 uv build
 uvx twine check dist/*
+
+# import the built package
+uv run --isolated --no-project --with (Get-Item dist/*.whl).FullName python -c "import privacy_logger; print(privacy_logger.__file__)"
 ```
 
 ### Task 3. Commit, push, tag
 
 ```shell
-git add -A
+git add .
 git commit -m "Prepare X.Y.Z"
 git push -u origin main
 ```
 
-Verify actions run on GitHub. After success:
+Verify actions run on GitHub. After success
+the following commands are the equivalent of:
 
 ```shell
 git tag vX.Y.Z -m "X.Y.Z"
 git push origin vX.Y.Z
 ```
 
-## Only As Needed (delete a tag)
+```shell
+uvx pup-check@latest
+if ($LASTEXITCODE -ne 0) { throw "Repository validation failed" }
+
+$version = uv run --no-sync python -c "import tomllib; print(tomllib.load(open('pyproject.toml', 'rb'))['tool']['hatch']['version']['fallback-version'])"
+if ($LASTEXITCODE -ne 0 -or -not $version) { throw "Cannot read project version" }
+
+$tag = "v$version"
+
+git tag -a $tag -m $version
+if ($LASTEXITCODE -ne 0) { throw "Tag creation failed" }
+
+git push origin $tag
+```
+
+### Task 4. Verify Publication
+
+Verify that the GitHub Release and PyPI publication succeeded.
+
+## Release Recovery (Only As Needed)
+
+If PyPi publication workflow fails,
+check the workflow logs and service status:
+
+- <https://www.githubstatus.com/>
+- <https://status.python.org/>
+- <https://status.sigstore.dev/>
+
+Check whether the GitHub Release and PyPI distributions already exist
+before retrying.
+
+Re-run failed jobs from the GitHub Actions tab.
+If the rerun option is unavailable, use the GitHub CLI.
+Select the appropriate failed release run when prompted.
+
+```shell
+gh run list --workflow release-pypi.yml --limit 5
+gh run rerun --failed
+```
+
+Preserve existing version tags when retrying publication.
+
+## Delete an Incorrect Tag (Only As Needed)
+
+Use only to correct an erroneous tag, not to retry a failed workflow.
+Do not reuse versions already published to PyPI or archived by Zenodo.
 
 ```shell
 git tag -d vX.Y.Z
 git push origin :refs/tags/vX.Y.Z
 ```
 
-And delete the associated GitHub Release if available.
-
 ## Links
 
-[Unreleased]: https://github.com/analytics-toolworks/privacy-logger/compare/v1.0.0...HEAD
+[Unreleased]: https://github.com/analytics-toolworks/privacy-logger/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/analytics-toolworks/privacy-logger/releases/tag/v1.1.0
 [1.0.0]: https://github.com/analytics-toolworks/privacy-logger/releases/tag/v1.0.0
+
+<!-- markdownlint-enable MD013 (long line) -->
+<!-- markdownlint-enable MD024 (repeated sections) -->

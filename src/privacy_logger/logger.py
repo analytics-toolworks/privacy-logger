@@ -17,7 +17,7 @@ import os
 from pathlib import Path
 
 from .diagnostics import detect_os, detect_python, detect_shell
-from .paths import find_project_root, safe_relpath_str
+from .paths import find_project_root, is_home, safe_relpath_str
 
 __all__ = ["get_logger", "log_header", "log_path"]
 
@@ -48,10 +48,17 @@ def get_logger(
     log_file.parent.mkdir(parents=True, exist_ok=True)
 
     # Map level string to stdlib logging int level
-    level_int: int = getattr(logging, level.upper(), logging.INFO)
+    level_int: int | None = logging.getLevelNamesMapping().get(str(level).upper())
 
     logger: logging.Logger = logging.getLogger(project_name)
-    _configure_handlers(logger, log_file=log_file, level=level_int)
+    _configure_handlers(
+        logger,
+        log_file=log_file,
+        level=logging.INFO if level_int is None else level_int,
+    )
+    # WHY: A mistyped level should be visible, but should not stop the program.
+    if level_int is None:
+        logger.warning(f"Unknown log level {level!r}; using INFO.")
     return logger
 
 
@@ -72,7 +79,7 @@ def log_header(logger: logging.Logger, project_name: str) -> None:
 
     logger.info("=== RUN START ===")
     logger.info(f"project={project_name}")
-    logger.info(f"repo_dir={root.name}")
+    logger.info(f"repo_dir={'~' if is_home(root) else root.name}")
     logger.info(f"python={detect_python()}")
     logger.info(f"os={detect_os()}")
     logger.info(f"shell={detect_shell()}")
@@ -80,7 +87,7 @@ def log_header(logger: logging.Logger, project_name: str) -> None:
     logger.info(f"github_actions={bool(os.getenv('GITHUB_ACTIONS'))}")
 
 
-def log_path(logger: logging.Logger, label: str, path: Path) -> None:
+def log_path(logger: logging.Logger, label: str, path: str | Path) -> None:
     """Log a privacy-safe project path.
 
     REQ.SANITIZE:

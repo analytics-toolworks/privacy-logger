@@ -11,6 +11,8 @@
 
 > Privacy-aware logging, path reporting, and environment diagnostics for Python projects.
 
+Part of Analytics Toolworks (small, reusable tools for analytical work).
+
 ## Provides
 
 - `get_logger()` for consistent console and file logging
@@ -43,6 +45,13 @@ Or with pip:
 pip install privacy-logger
 ```
 
+## Dependencies
+
+None. Privacy Logger uses only the Python standard library.
+It runs locally and makes no network calls.
+Each GitHub Release includes a software bill of materials (SBOM)
+in SPDX and CycloneDX formats.
+
 ## Example
 
 ```python
@@ -71,24 +80,36 @@ if __name__ == "__main__":
     main()
 ```
 
----
-
 ## Annotations
 
 [.annotations/annotations.md](https://github.com/analytics-toolworks/privacy-logger/blob/main/.annotations/annotations.md)
+
+## Changelog
+
+[CHANGELOG.md](https://github.com/analytics-toolworks/privacy-logger/blob/main/CHANGELOG.md)
 
 ## Citation
 
 [CITATION.cff](https://github.com/analytics-toolworks/privacy-logger/blob/main/CITATION.cff)
 
+## Contributing
+
+[CONTRIBUTING.md](https://github.com/analytics-toolworks/privacy-logger/blob/main/CONTRIBUTING.md)
+
 ## Documentation
 
-[Documentation](https://analytics-toolworks.github.io/privacy-logger)
+[Documentation](https://analytics-toolworks.github.io/privacy-logger/)
 
 ## License
 
 [MIT](https://github.com/analytics-toolworks/privacy-logger/blob/main/LICENSE)
 
+## Packages
+
 - [GitHub Releases](https://github.com/analytics-toolworks/privacy-logger/releases)
-   (includes `.whl`, `.tar.gz`, `sbom.spdx.json`, and `sbom.cdx.json`)
+  (includes `.whl`, `.tar.gz`, `sbom.spdx.json`, and `sbom.cdx.json`)
 - [PyPI](https://pypi.org/project/privacy-logger/)
+
+## Related Tools
+
+[Analytics Toolworks](https://github.com/analytics-toolworks)

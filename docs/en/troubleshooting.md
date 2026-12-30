@@ -34,6 +34,7 @@ WHY:
 
 - Produces repo-relative paths when possible
 - Avoids exposing usernames or home directories
+- Shows the home directory as `~`
 - Keeps logs consistent across machines and CI
 
 ## Why does detect_shell() return "unknown"?

@@ -44,7 +44,7 @@ def find_project_root(start: Path | None = None) -> Path:
     return here
 
 
-def safe_relpath_str(path: Path, root: Path) -> str:
+def safe_relpath_str(path: str | Path, root: Path) -> str:
     """Return a sanitized, repo-relative string of the path when possible.
 
     Arguments:
@@ -53,7 +53,8 @@ def safe_relpath_str(path: Path, root: Path) -> str:
 
     Returns:
       A string representing the path relative to the project root,
-      or the basename if the path is outside the project root.
+      the basename if the path is outside the project root,
+      or "~" for the home directory, whose name is usually the username.
 
     REQ.SANITIZE:
       - Do not emit full user home paths
@@ -62,10 +63,22 @@ def safe_relpath_str(path: Path, root: Path) -> str:
     OBS.SANITIZE:
       - Falls back to basename if path is outside the project root
     """
+    path = Path(path)
+    # WHY: The basename of a home directory is usually the username.
+    if is_home(path):
+        return "~"
     try:
         return str(path.resolve().relative_to(root.resolve()))
     except ValueError, OSError:
         return path.name
+
+
+def is_home(path: Path) -> bool:
+    """Return whether the path is the current user's home directory."""
+    try:
+        return path.resolve() == Path.home().resolve()
+    except OSError, RuntimeError:
+        return False
 
 
 def main() -> None:

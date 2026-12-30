@@ -1,10 +1,30 @@
 # ============================================================
-# zensical.toml (Zensical configuration file)
+# zensical.toml (ALL-PY-REPOS)
 # ============================================================
-
-# WHY: Centralizes project documentation configuration.
-# Zensical is a drop-in replacement for MkDocs that provides AI-assisted docstring generation and enhanced documentation features.
-# It is used in this project to streamline documentation and provide better support for docstring generation.
+# Updated: 2026-12-06
+#
+# WHAT: Zensical builds the Markdown files in docs/ into a website in site/.
+#
+# WHY: Professional work must be communicated, not just completed.
+#      A project website explains the purpose, methods, and results
+#      so others can evaluate, reproduce, and reuse the work.
+#
+# REQ: pyproject.toml docs dependency group includes zensical
+#      and mkdocstrings[python] (for the API page).
+#
+# OBS: The menu is built from the files and folders in docs/.
+# OBS: Zensical's standard Markdown extensions are on:
+#      !!! notes, ??? collapsible notes, <details markdown>,
+#      mermaid diagrams, task lists, tabs, and code highlighting.
+# OBS: docs/api.md is generated from docstrings in src/.
+# OBS: The docs workflow publishes site/ to GitHub Pages.
+#
+# HOW: Build to check for errors, or preview in a browser
+#      (refreshes as files change; Ctrl+C stops):
+#
+#   uv run --group docs zensical build
+#   uv run --group docs zensical serve --open
+# ============================================================
 
 [project]
 site_name = "Privacy Logger"
@@ -38,6 +58,7 @@ show_root_heading = true
 show_root_toc_entry = true
 show_signature_annotations = true
 separate_signature = true
+show_submodules = true
 
 [project.theme]
 # SEE: https://zensical.org/docs/setup/navigation/#instant-navigation-zensicaltoml
@@ -65,3 +86,4 @@ nav = [
   { title = "Examples", path = "en/examples.md" },
   { title = "Troubleshooting", path = "en/troubleshooting.md" },
 ]
+language = "en"
